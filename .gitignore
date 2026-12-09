@@ -224,3 +224,6 @@ __marimo__/
 
 # MLflow
 mlruns/
+
+# my-env
+my-env/
