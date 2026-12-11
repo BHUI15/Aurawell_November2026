@@ -8,24 +8,26 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - name: Checkout repo
-      uses: actions/checkout@v6
-       
-    - name: Setup Python
-      uses: actions/setup-python@v6
-      with:
-          python-version: '3.13'
-          cache: 'pip'
-    - name: List files
-      run: ls -a
+      - name: Checkout repo
+        uses: actions/checkout@v6
 
-    - name: Install requirements
-      run: pip install -r requirements.txt
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: List files
+        run: ls -a
 
-    - name: Lint
-      uses: astral-sh/ruff-action@v4.0.0
+      - name: Install requirements
+        run: pip install -r requirements.txt
 
-    - name: Run tests
-      run: pytest
+      - name: Lint
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          download-from-astral-mirror: false
+
+      - name: Run tests
+        run: pytest
