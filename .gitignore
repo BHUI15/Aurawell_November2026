@@ -226,4 +226,5 @@ __marimo__/
 mlruns/
 
 # my-env
-my-env/ruff check --select I --fix main.py my_api.py src/feature_engineer.py tests/test_data_cleaner.py tests/test_feature_engineer.py
+my-env/
+

@@ -172,5 +172,5 @@ def train_model(data_path: str) -> None:
 
 
 if __name__ == "__main__":
-    train_model("smart_watch_telemetry.csv")
+    train_model("data/smart_watch_telemetry.csv")
 
