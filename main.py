@@ -9,13 +9,13 @@ from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
+
 from src.data_cleaner import TelemetryCleaner
 from src.feature_engineer import FeatureEngineer
 
 
-
 def load_data(file_path: str):
-    """Loads and splits the dataset into features and target."""
+    """Loads and splits the dataset into features and target variable."""
     try:
         df = pd.read_csv(file_path)
         X = df.drop(columns=["mood_score"])
