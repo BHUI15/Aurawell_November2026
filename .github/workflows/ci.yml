@@ -30,4 +30,4 @@ jobs:
           download-from-astral-mirror: false
 
       - name: Run tests
-        run: pytest
+        run: python -m pytest

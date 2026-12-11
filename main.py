@@ -15,7 +15,7 @@ from src.feature_engineer import FeatureEngineer
 
 
 def load_data(file_path: str):
-    """Loads and splits the dataset into features and target variable.."""
+    """Loads and splits the dataset into features and target variable..."""
     try:
         df = pd.read_csv(file_path)
         X = df.drop(columns=["mood_score"])
