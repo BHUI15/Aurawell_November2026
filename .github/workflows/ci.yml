@@ -22,7 +22,7 @@ jobs:
         run: ls -a
 
       - name: Install requirements
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest
 
       - name: Lint
         uses: astral-sh/ruff-action@v4.1.0

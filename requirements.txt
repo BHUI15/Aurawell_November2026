@@ -7,4 +7,6 @@ pydantic
 seaborn
 python-dotenv
 openai-agents
+pytest
+
 
