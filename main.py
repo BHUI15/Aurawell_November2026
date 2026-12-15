@@ -128,7 +128,7 @@ def train_model(data_path: str) -> None:
 
     # Autologging is "magic". It automatically tracks the model type, hyperparameter
     # settings, and training metrics without us writing a dozen print statements!
-    mlflow.sklearn.autolog(log_input_examples=True)
+    mlflow.sklearn.autolog(log_input_examples=True, log_models=False)
 
     # 1. Load Data
     X, y = load_data(data_path)
@@ -163,6 +163,13 @@ def train_model(data_path: str) -> None:
 
         best_model = grid_search.best_estimator_
         print(f"\nBest Parameters Found: {grid_search.best_params_}")
+
+        mlflow.sklearn.log_model(
+            best_model,
+            "model",
+            code_paths=["src"],
+            input_example=X_test.iloc[:5],
+        )
 
         # 5. Evaluate on Holdout Data
         evaluate_model(best_model, X_test, y_test)

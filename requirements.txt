@@ -8,5 +8,7 @@ seaborn
 python-dotenv
 openai-agents
 pytest
-
-
+streamlit
+pydantic
+pydantic-ai-slim[google]==2.81.0
+python-dotenv
