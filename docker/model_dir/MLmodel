@@ -1,0 +1,39 @@
+artifact_path: file:C:/Users/hbcbo/Desktop/AI_L6_Apprenticeship/10.5/Aurawell_November2026/mlruns/1/models/m-92e12d2c77384b70b2fc380e7fcd7cc5/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.14
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.10.0
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.18.1
+model_id: m-92e12d2c77384b70b2fc380e7fcd7cc5
+model_size_bytes: 1322148
+model_uuid: m-92e12d2c77384b70b2fc380e7fcd7cc5
+prompts: null
+run_id: 2b02827c204e4b199f7694371e6c617a
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "string", "name": "user_id", "required": true}, {"type": "string",
+    "name": "date", "required": true}, {"type": "double", "name": "steps", "required":
+    true}, {"type": "string", "name": "activity_level", "required": true}, {"type":
+    "double", "name": "sleep_hours", "required": true}, {"type": "double", "name":
+    "sleep_score", "required": true}, {"type": "double", "name": "heart_rate_avg",
+    "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-11 11:16:28.427331'

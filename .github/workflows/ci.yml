@@ -46,6 +46,6 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
-          file: ./dockerfile
+          file: ./docker/dockerfile
           push: true
           tags: ${{secrets.DOCKERHUB_USERNAME }}/aurawell-mood-regressor:latest
