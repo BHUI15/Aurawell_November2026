@@ -3,6 +3,7 @@ import datetime
 import requests
 import streamlit as st
 from coach import get_coach_advice
+from pydantic_ai.exceptions import ModelAPIError
 
 # The URL where your Docker container/MLflow server is serving the model
 # Note: GEMINI.md recommends port 5001 for model serving
@@ -108,7 +109,13 @@ if submit_basic or submit_advice:
 
             if submit_advice:
                 mood_normalized = prediction / 10.0
-                advice = get_coach_advice(mood_normalized)
+                advice_failed = False
+                try:
+                    advice = get_coach_advice(mood_normalized)
+                except ModelAPIError as e:
+                    st.error(f"Could not generate wellness advice: {e}")
+                    advice = None
+                    advice_failed = True
                 if advice:
                     st.divider()
                     st.warning("### 🧘 Wellness Coach Suggestion")
@@ -119,8 +126,14 @@ if submit_basic or submit_advice:
                     st.info(
                         f"Recommended break: {advice.recommended_break_duration} minutes"
                     )
-                else:
+                elif not advice_failed:
                     st.info("No immediate wellness intervention required.")
 
-        except Exception as e:
+        except (
+            requests.RequestException,
+            ValueError,
+            KeyError,
+            IndexError,
+            TypeError,
+        ) as e:
             st.error(f"Prediction failed: {e}")

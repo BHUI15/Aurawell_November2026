@@ -106,7 +106,13 @@ with tab1:
                 st.success(f"### Predicted Mood Score: {prediction:.2f}")
                 st.info("Score scale: 1 (Low) to 10 (High).")
 
-            except Exception as e:
+            except (
+                requests.RequestException,
+                ValueError,
+                KeyError,
+                IndexError,
+                TypeError,
+            ) as e:
                 st.error(f"Prediction failed: {e}")
 
 
@@ -174,7 +180,13 @@ with tab2:
                             mime="text/csv",
                         )
 
-        except Exception as e:
+        except (
+            requests.RequestException,
+            ValueError,
+            KeyError,
+            IndexError,
+            TypeError,
+        ) as e:
             st.error(f"Error processing file: {e}")
 
     # Add a helpful template section

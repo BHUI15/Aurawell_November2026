@@ -4,14 +4,13 @@ This module implements an AI-driven wellness coach using Pydantic AI, providing
 structured advice based on user mood scores.
 """
 
+import os
+
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
-
 from pydantic_ai.models.google import GoogleModel
 from pydantic_ai.providers.google import GoogleProvider
-
-import os
-from dotenv import load_dotenv
 
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
@@ -58,27 +57,15 @@ def get_coach_advice(mood_score: float) -> ActionPlan | None:
     Returns:
         A structured ActionPlan if the score is low, otherwise None.
     """
-    if mood_score < 0.6:
-        
-        try:
-            prompt = (f"The user has a predicted mood score of {mood_score:.2f}. Generate a wellness plan.")
-            result = coach_agent.run_sync(prompt)
-            return result.output
-        except Exception as e:
-            print(f"Error generating wellness advice: {e}")
-            
-            # Fallback for demo if no API key
-            print("LLM call error - manual fallback")
-            return ActionPlan(
-                mood_summary=f"Mood score of {mood_score} is lower than target.",
-                actions=[
-                    "Take a 5-minute walk",
-                    "Drink a glass of water",
-                    "Try a deep breathing exercise",
-                ],
-                recommended_break_duration=15,
-            )
-    return None
+    if mood_score >= 0.6:
+        return None
+
+    prompt = (
+        f"The user has a predicted mood score of {mood_score:.2f}. "
+        "Generate a wellness plan."
+    )
+    result = coach_agent.run_sync(prompt)
+    return result.output
 
 
 if __name__ == "__main__":
