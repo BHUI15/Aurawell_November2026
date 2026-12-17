@@ -16,7 +16,9 @@ ENV MLFLOW_DISABLE_ENV_CREATION=True
 ENV ENABLE_MLSERVER=False
 
 # Copy model to image and install dependencies
-COPY mlflow-dockerfile/model_dir /opt/ml/model
+# Override MODEL_DIR when building with a different MLflow model artifact.
+ARG MODEL_DIR=mlruns/1/models/m-92e12d2c77384b70b2fc380e7fcd7cc5/artifacts
+COPY ${MODEL_DIR}/ /opt/ml/model/
 RUN uv pip install --system -r /opt/ml/model/requirements.txt
 
 # Grant read/write access to MLflow directory and Nginx directories for SageMaker Serverless
