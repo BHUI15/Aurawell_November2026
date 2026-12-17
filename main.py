@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import mlflow
 import mlflow.sklearn
 import numpy as np
@@ -123,12 +125,20 @@ def log_feature_importance(model):
 
 def train_model(data_path: str) -> None:
     # --- MLFlow Setup ---
+    # Pin tracking to this repository's database instead of inheriting a stale
+    # MLflow URI from the VS Code/Python environment.
+    mlflow_db = Path(__file__).resolve().parent / "mlflow.db"
+    mlflow.set_tracking_uri(f"sqlite:///{mlflow_db.as_posix()}")
+
     # Group all related runs under a single experiment folder in the UI.
     mlflow.set_experiment("AuraWell_Mood_Prediction")
 
     # Autologging is "magic". It automatically tracks the model type, hyperparameter
     # settings, and training metrics without us writing a dozen print statements!
     mlflow.sklearn.autolog(log_input_examples=True, log_models=False)
+    # Disable autologging's model artifact so the model can be logged explicitly
+    # with the project's custom `src` package included in the artifact.
+    mlflow.sklearn.autolog(log_models=False)
 
     # 1. Load Data
     X, y = load_data(data_path)
@@ -176,6 +186,15 @@ def train_model(data_path: str) -> None:
 
         # 6. Log Custom Artifacts
         log_feature_importance(best_model)
+
+        project_root = Path(__file__).resolve().parent
+        mlflow.sklearn.log_model(
+            best_model,
+            artifact_path="model",
+            code_paths=[str(project_root / "src")],
+            input_example=X_train.iloc[:5],
+            serialization_format="cloudpickle",
+        )
 
 
 if __name__ == "__main__":

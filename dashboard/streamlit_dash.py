@@ -41,7 +41,7 @@ with st.form("prediction_form"):
 
     st.divider()
     st.write("**Activity & Health Metrics**")
-    c1, c2, c3, c4, c5 = st.columns(5)  # Adjusted for better fit
+    c1, c2, c3, c4, c5 = st.columns(5)
     with c1:
         steps = st.number_input("Steps", min_value=0, value=5000, step=500)
     with c2:
@@ -58,7 +58,7 @@ with st.form("prediction_form"):
         sleep_score = st.number_input(
             "Sleep Score", min_value=0, max_value=100, value=80
         )
-    with c1:  # Wrapping back to first col for heart rate
+    with c1:
         hr_avg = st.number_input(
             "Avg Heart Rate", min_value=40, max_value=200, value=75
         )
@@ -106,7 +106,6 @@ if submit_basic or submit_advice:
             st.success(f"### Predicted Mood Score: {prediction:.2f}")
             st.info("Score scale: 1 (Low) to 10 (High).")
 
-            # Get wellness coach advice only if requested
             if submit_advice:
                 mood_normalized = prediction / 10.0
                 advice = get_coach_advice(mood_normalized)
